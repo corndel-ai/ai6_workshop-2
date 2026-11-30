@@ -50,25 +50,35 @@ You will need an active AWS SageMaker Studio environment with a running JupyterL
 ### 2\. Upload and Run the Code
 
 1. Remember that to create your Jupyter environment, you can use the top search bar to look for Sagemaker. From Sagemaker, you will remember selecting "Studio" under "Applications and IDEs" in the left-hand menu. You may want to refer to the [Workshop 1 README](https://github.com/corndel-ai/ai6_workshop-1/blob/main/README.md) for more detailed instructions. Create and run your JupyterLab space (remember that it might take a few minutes to provision after you click "Run Space"), then finally open it.
-2.  Using the file browser on the left of your JupyterLab space, upload the `deployment_script.py` and `test_script.py` files. Alternatively, create two new Python files (not notebooks!) and paste the contents from this GitHub repo, then rename them so that the filenames are `deployment_script.py` and `test_script.py`.
-3.  Create a new Jupyter Notebook (`.ipynb`) in the same top-level directory. At this point, your folder structure should be simple:
+2. Using the file browser on the left of your JupyterLab space, upload the `deployment_script.py` and `test_script.py` files from the `src/` folder. Alternatively, create two new Python files (not notebooks), paste the contents from this GitHub repo, and then rename them so that the filenames are `deployment_script.py` and `test_script.py`.
+3. Create a new Jupyter Notebook (`.ipynb`) in the same top-level directory. At this point, your folder structure should look like this:
     ```
     deployment_script.py
     test_script.py
     Untitled.ipynb
     ```
-4.  In the first cell of the notebook, execute the deployment script by typing: `!python deployment_script.py`
-5.  Run the cell. The star [*] at the top will tell you that your code is running. After 1-2 minutes, the script will begin deploying the model to a SageMaker endpoint. This will take **another 5-6 minutes**. The script's output will show progress, and at the end, it will print the `Endpoint Name`.
+4. In the first cell of the notebook, install the SageMaker SDK version used by this workshop:
+
+    ```python
+    %pip install -q "sagemaker>=2.0,<3.0" "pytz"
+    ```
+
+5. Run the cell and wait for the install to complete. If JupyterLab asks you to restart the kernel, restart it before continuing.
+6. In the next cell of the notebook, execute the deployment script by typing: `!python deployment_script.py`
+7. Run the cell. The star [*] at the top will tell you that your code is running. After 1-2 minutes, the script will begin deploying the model to a SageMaker endpoint. This will take **another 5-6 minutes**. The script's output will show progress, and at the end, it will print the `Endpoint Name`.
+
 _Be warned that when you see "Deploying model to endpoint: mvp-derm-assist-1762175727..." this is not the final step. You need to give it two more minutes. The final line will look like:_
+
 ```
 -------!
 ✅ Deployment complete!
 Endpoint Name: mvp-derm-assist-1762175727
 ```
-6.  In a new Jupyterlab tab, open the `test_script.py` file to edit it. Paste the `Endpoint Name` you copied into the `ENDPOINT_NAME` variable at the top of the script (remember quotation marks at both sides to tell Python that it's a String). Save the file.
-7.  At this point you need to make sure that you uploaded the images files into your Jupyterlab environment from this GitHub repo (the folders __fun_images__ and __skin_proxies__). 
-8.  Now, execute the test script in the new cell of your original Python Notebook (Untitled.ipynb tab) by typing: `!python test_script.py`
-9.  Run the cell. The script will send a test image to your live endpoint and print the model's classification predictions. You can edit the `IMAGE_URL` in the test script to try out the different images provided by your coach.
+
+8. In a new JupyterLab tab, open the `test_script.py` file to edit it. Paste the `Endpoint Name` you copied into the `ENDPOINT_NAME` variable at the top of the script (remember to put quotation marks at both sides to tell Python that it is a string). Save the file.
+9. At this point you need to make sure that you uploaded the image files into your JupyterLab environment from this GitHub repo (from the folders `fun_images/` and `skin_proxies/`).
+11. Now, execute the test script in the new cell of your original Python Notebook (`Untitled.ipynb` tab) by typing: `!python test_script.py`
+12. Run the cell. The script will send a test image to your live endpoint and print the model's classification predictions. You can edit the `IMAGE_PATH` in the test script to try out the different images provided by your coach.
 
 -----
 
